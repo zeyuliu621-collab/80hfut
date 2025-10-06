@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合肥工业大学80周年校庆</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: url('背景.png') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .hfut-red {
+            color: #b30000;
+        }
+        
+        .hfut-gold {
+            color: #d4af37;
+        }
+        
+        /* 渐变文字动画 */
+        .gradient-text {
+            background: linear-gradient(45deg, #ffffff, #ffd700, #ffffff, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 300% 300%;
+            animation: gradientShift 0.8s ease infinite;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 1);
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 浮动动画 */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* 脉冲动画 */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(179, 0, 0, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(179, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(179, 0, 0, 0); }
+        }
+        
+        /* 旋转动画 */
+        .rotate {
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* 粒子效果 */
+        .particle {
+            position: absolute;
+            background: linear-gradient(45deg, #b30000, #d4af37);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        /* 庆祝按钮发光效果 */
+        .celebrate-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .celebrate-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20px;
+            height: 200%;
+            background: rgba(255,255,255,0.3);
+            transform: rotate(25deg);
+            transition: all 0.6s;
+        }
+        
+        .celebrate-btn:hover::after {
+            left: 120%;
+        }
+        
+        .celebrate-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* 庆祝文字动画 */
+        .celebration-text {
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffffff, #ffd700, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% 200%;
+            animation: shine 0.3s linear infinite;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 1);
+        }
+        
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+        
+        /* 花样文字效果 */
+        .fancy-text {
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 1);
+            letter-spacing: 3px;
+            position: relative;
+        }
+        
+        .fancy-text::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(to right, #ffffff, #ffd700);
+            border-radius: 3px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 1);
+        }
+        
+        /* 校训装饰 */
+        .school-motto {
+            position: relative;
+            padding: 25px 0;
+        }
+        
+        .school-motto::before,
+        .school-motto::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #ffffff, #ffd700);
+            border-radius: 2px;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 1);
+        }
+        
+        .school-motto::before {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .school-motto::after {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 新增：烟花效果 */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        /* 新增：飘落效果 */
+        .falling-element {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: falling linear forwards;
+        }
+        
+        @keyframes falling {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        /* 新增：呼吸灯效果 */
+        .breathing-light {
+            animation: breathing 2s ease-in-out infinite;
+        }
+        
+        @keyframes breathing {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        /* 新增：打字机效果 */
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #b30000;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #b30000; }
+        }
+        
+        /* 新增：心跳效果 */
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite both;
+        }
+        
+        @keyframes heartbeat {
+            from {
+                transform: scale(1);
+                transform-origin: center center;
+                animation-timing-function: ease-out;
+            }
+            10% {
+                transform: scale(0.91);
+                animation-timing-function: ease-in;
+            }
+            17% {
+                transform: scale(0.98);
+                animation-timing-function: ease-out;
+            }
+            33% {
+                transform: scale(0.87);
+                animation-timing-function: ease-in;
+            }
+            45% {
+                transform: scale(1);
+                animation-timing-function: ease-out;
+            }
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .text-6xl {
+                font-size: 3rem;
+            }
+            .text-7xl {
+                font-size: 3.5rem;
+            }
+            .text-4xl {
+                font-size: 2.5rem;
+            }
+            .text-5xl {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="min-h-screen flex flex-col items-center justify-start pt-16 relative overflow-hidden">
+        <!-- 飘落装饰元素 -->
+        <div id="falling-elements"></div>
+        
+        <!-- 烟花容器 -->
+        <div id="fireworks-container"></div>
+        
+        <!-- 火箭容器 -->
+        <div id="rockets-container"></div>
+        
+        <!-- 主要内容区域 -->
+        <div class="flex flex-col items-center justify-center w-full z-10 mt-8">
+            <!-- 标题 -->
+            <h1 class="text-7xl md:text-8xl font-bold text-center text-white mb-8 fancy-text w-full text-center typewriter">
+                合肥工业大学<span class="block text-white mt-6">80周年校庆</span>
+            </h1>
+            
+            <!-- 校训 -->
+            <div class="text-4xl md:text-5xl text-white mb-16 text-center max-w-4xl school-motto py-8 w-full">
+                <span class="font-bold px-6">厚德</span> · 
+                <span class="font-bold px-6">笃学</span> · 
+                <span class="font-bold px-6">崇实</span> · 
+                <span class="font-bold px-6">尚新</span>
+            </div>
+            
+            <!-- 庆典元素 -->
+            <div class="text-center mb-16 w-full">
+                <button id="celebrate-btn" class="celebrate-btn px-12 py-6 bg-white text-red-800 font-bold text-2xl rounded-full shadow-2xl hover:bg-gray-100 transform transition-all duration-300 hover:scale-110 mx-auto block heartbeat">
+                    庆祝80周年
+                </button>
+                <div id="celebration-text" class="mt-12 text-5xl md:text-6xl celebration-text opacity-0 transition-opacity duration-1000 fancy-text text-center leading-tight w-full">
+                    祝福合肥工业大学<br>80周年生日快乐！
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右下角祝福留言区 -->
+        <div class="fixed bottom-6 right-6 max-w-md w-full z-20">
+            <div class="bg-black bg-opacity-30 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+                <h2 class="text-2xl font-bold text-white mb-4">留下您的祝福</h2>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" id="blessing-input" placeholder="请输入您的祝福语..." class="flex-1 px-4 py-2 border-2 border-white rounded-lg focus:outline-none focus:border-yellow-300 bg-white bg-opacity-20 text-white placeholder-white placeholder-opacity-70">
+                    <button id="submit-blessing" class="px-6 py-2 bg-white text-red-800 font-bold rounded-lg hover:bg-gray-100 transition-all duration-300">提交</button>
+                </div>
+                <div id="blessings-container" class="mt-6 max-h-60 overflow-y-auto">
+                    <div class="text-center text-white text-opacity-70 py-4" id="no-blessings">还没有祝福，快来留下您的祝福吧！</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 创建粒子效果
+        function createParticles(x, y, color) {
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // 随机大小
+                const size = Math.random() * 10 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // 随机方向
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 100 + 50;
+                const xOffset = Math.cos(angle) * speed;
+                const yOffset = Math.sin(angle) * speed;
+                
+                // 设置初始位置
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.backgroundColor = color || '#ffffff';
+                
+                document.body.appendChild(particle);
+                
+                // 动画
+                particle.animate([
+                    { 
+                        transform: `translate(0, 0) scale(1)`,
+                        opacity: 1
+                    },
+                    { 
+                        transform: `translate(${xOffset}px, ${yOffset}px) scale(0)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: Math.random() * 1000 + 500,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                });
+                
+                // 动画结束后移除粒子
+                setTimeout(() => {
+                    particle.remove();
+                }, 1500);
+            }
+        }
+        
+        // 创建烟花效果
+        function createFireworks() {
+            const colors = ['#ffffff', '#ffd700', '#ff6b6b', '#4ecdc4'];
+            const container = document.getElementById('fireworks-container');
+            
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight / 2;
+                    
+                    for (let j = 0; j < 50; j++) {
+                        const firework = document.createElement('div');
+                        firework.classList.add('firework');
+                        
+                        const size = Math.random() * 4 + 1;
+                        firework.style.width = `${size}px`;
+                        firework.style.height = `${size}px`;
+                        
+                        firework.style.left = `${x}px`;
+                        firework.style.top = `${y}px`;
+                        
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+                        firework.style.backgroundColor = color;
+                        firework.style.boxShadow = `0 0 ${size * 2}px ${size}px ${color}`;
+                        
+                        container.appendChild(firework);
+                        
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = Math.random() * 100 + 50;
+                        const xOffset = Math.cos(angle) * speed;
+                        const yOffset = Math.sin(angle) * speed;
+                        
+                        firework.animate([
+                            { 
+                                transform: `translate(0, 0)`,
+                                opacity: 1
+                            },
+                            { 
+                                transform: `translate(${xOffset}px, ${yOffset}px)`,
+                                opacity: 0
+                            }
+                        ], {
+                            duration: Math.random() * 1000 + 1000,
+                            easing: 'cubic-bezier(0, .9, .57, 1)'
+                        });
+                        
+                        setTimeout(() => {
+                            firework.remove();
+                        }, 2000);
+                    }
+                }, i * 300);
+            }
+        }
+        
+        // 创建火箭效果
+        function createRockets() {
+            const container = document.getElementById('rockets-container');
+            const colors = ['#ffffff', '#ffd700', '#ff6b6b', '#4ecdc4'];
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const rocket = document.createElement('div');
+                    rocket.innerHTML = '🚀';
+                    rocket.style.position = 'absolute';
+                    rocket.style.fontSize = '30px';
+                    rocket.style.left = `${Math.random() * window.innerWidth}px`;
+                    rocket.style.bottom = '0px';
+                    
+                    container.appendChild(rocket);
+                    
+                    // 火箭上升动画
+                    rocket.animate([
+                        { 
+                            transform: 'translateY(0)',
+                            opacity: 1
+                        },
+                        { 
+                            transform: `translateY(${-window.innerHeight}px)`,
+                            opacity: 1
+                        }
+                    ], {
+                        duration: 2000,
+                        easing: 'cubic-bezier(0, .9, .57, 1)'
+                    });
+                    
+                    // 火箭爆炸效果
+                    setTimeout(() => {
+                        const rect = rocket.getBoundingClientRect();
+                        rocket.remove();
+                        
+                        // 爆炸烟花
+                        for (let j = 0; j < 30; j++) {
+                            const explosion = document.createElement('div');
+                            explosion.classList.add('firework');
+                            
+                            const size = Math.random() * 6 + 2;
+                            explosion.style.width = `${size}px`;
+                            explosion.style.height = `${size}px`;
+                            explosion.style.left = `${rect.left}px`;
+                            explosion.style.top = `${rect.top}px`;
+                            
+                            const color = colors[Math.floor(Math.random() * colors.length)];
+                            explosion.style.backgroundColor = color;
+                            explosion.style.boxShadow = `0 0 ${size * 2}px ${size}px ${color}`;
+                            
+                            container.appendChild(explosion);
+                            
+                            const angle = Math.random() * Math.PI * 2;
+                            const speed = Math.random() * 150 + 50;
+                            const xOffset = Math.cos(angle) * speed;
+                            const yOffset = Math.sin(angle) * speed;
+                            
+                            explosion.animate([
+                                { 
+                                    transform: `translate(0, 0)`,
+                                    opacity: 1
+                                },
+                                { 
+                                    transform: `translate(${xOffset}px, ${yOffset}px)`,
+                                    opacity: 0
+                                }
+                            ], {
+                                duration: Math.random() * 1000 + 1000,
+                                easing: 'cubic-bezier(0, .9, .57, 1)'
+                            });
+                            
+                            setTimeout(() => {
+                                explosion.remove();
+                            }, 2000);
+                        }
+                    }, 2000);
+                }, i * 400);
+            }
+        }
+        
+        // 创建飘落元素
+        function createFallingElements() {
+            const elements = ['🎓', '📚', '🌟', '🎉', '🎊', '🎆'];
+            const container = document.getElementById('falling-elements');
+            
+            setInterval(() => {
+                const element = document.createElement('div');
+                element.classList.add('falling-element');
+                element.textContent = elements[Math.floor(Math.random() * elements.length)];
+                
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.fontSize = `${Math.random() * 20 + 20}px`;
+                element.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                element.style.color = '#ffffff';
+                element.style.textShadow = '0 0 8px rgba(255, 255, 255, 0.8)';
+                
+                container.appendChild(element);
+                
+                setTimeout(() => {
+                    element.remove();
+                }, 10000);
+            }, 800);
+        }
+        
+        // 添加祝福
+        function addBlessing(text) {
+            const container = document.getElementById('blessings-container');
+            const noBlessings = document.getElementById('no-blessings');
+            
+            // 移除提示文字
+            if (noBlessings) {
+                noBlessings.remove();
+            }
+            
+            // 创建祝福元素
+            const blessingElement = document.createElement('div');
+            blessingElement.classList.add('p-3', 'mb-2', 'bg-white', 'bg-opacity-20', 'rounded-lg', 'border-l-4', 'border-yellow-400', 'animate-fadeIn');
+            blessingElement.innerHTML = `
+                <div class="font-bold text-yellow-300">访客</div>
+                <div class="text-white">${text}</div>
+                <div class="text-xs text-yellow-200 mt-1">${new Date().toLocaleString()}</div>
+            `;
+            
+            // 添加到容器顶部
+            container.insertBefore(blessingElement, container.firstChild);
+            
+            // 创建粒子效果
+            const rect = blessingElement.getBoundingClientRect();
+            createParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, '#ffd700');
+        }
+        
+        // 庆祝按钮事件
+        function initCelebration() {
+            const celebrateBtn = document.getElementById('celebrate-btn');
+            const celebrationText = document.getElementById('celebration-text');
+            
+            celebrateBtn.addEventListener('click', function(e) {
+                // 创建火箭效果
+                createRockets();
+                
+                // 显示庆祝文字
+                celebrationText.classList.remove('opacity-0');
+                celebrationText.classList.add('opacity-100');
+                
+                // 按钮动画
+                this.classList.add('animate-pulse');
+                setTimeout(() => {
+                    this.classList.remove('animate-pulse');
+                }, 1000);
+                
+                // 创建更多粒子
+                const interval = setInterval(() => {
+                    const randomX = Math.random() * window.innerWidth;
+                    const randomY = Math.random() * window.innerHeight;
+                    createParticles(randomX, randomY, '#ffd700');
+                }, 200);
+                
+                // 3秒后停止粒子效果
+                setTimeout(() => {
+                    clearInterval(interval);
+                }, 3000);
+            });
+        }
+        
+        // 初始化祝福功能
+        function initBlessings() {
+            const submitBtn = document.getElementById('submit-blessing');
+            const input = document.getElementById('blessing-input');
+            
+            submitBtn.addEventListener('click', function() {
+                const text = input.value.trim();
+                if (text) {
+                    addBlessing(text);
+                    input.value = '';
+                    
+                    // 创建小粒子效果
+                    const rect = submitBtn.getBoundingClientRect();
+                    createParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, '#ffffff');
+                }
+            });
+            
+            // 回车提交
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    submitBtn.click();
+                }
+            });
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initCelebration();
+            initBlessings();
+            createFallingElements();
+            
+            // 添加淡入动画样式
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                .animate-fadeIn {
+                    animation: fadeIn 0.5s ease forwards;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // 持续烟花效果
+            setInterval(createFireworks, 2000);
+        });
+    </script>
+</body>
+</html>
